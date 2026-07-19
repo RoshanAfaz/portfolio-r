@@ -217,6 +217,7 @@ class TerminalResume {
       "calc",
       "calculate",
       "pdf",
+      "papers",
     ];
 
     // Find matching commands
@@ -487,6 +488,9 @@ class TerminalResume {
       case "pdf":
         this.generatePDF();
         break;
+      case "papers":
+        this.showPapers(outputElement);
+        break;
       case "linkedin-cover":
         this.generateLinkedInCover(outputElement);
         break;
@@ -592,6 +596,9 @@ class TerminalResume {
       this.wrapWithColor("• skills-visual", "#98fb98") +
       " " +
       this.wrapWithColor("Show skills visualization\n", "#ffffff") +
+      this.wrapWithColor("• papers", "#98fb98") +
+      "      " +
+      this.wrapWithColor("Show papers presented at conferences\n", "#ffffff") +
       this.wrapWithColor("• game", "#98fb98") +
       "      " +
       this.wrapWithColor("Play a mini-game\n", "#ffffff") +
@@ -665,14 +672,14 @@ ${this.wrapWithColor(
 
 ${this.wrapWithColor("⚡ Projects", "#ff8c00")}
 ${this.wrapWithColor(
-  "   Developed Nivaran (Addiction Recovery Platform),",
+  "   Developed Student Management System, Nivaran,",
   "#ffffff"
 )}
 ${this.wrapWithColor(
   "   Recipe Sharing App, and Request Hub.",
   "#ffffff"
 )}
-${this.wrapWithColor("   Stack: React, Node.js, MongoDB", "#ff8c00")}
+${this.wrapWithColor("   Stack: MERN, Capacitor.js, MySQL", "#ff8c00")}
 
 ${this.wrapWithColor("⚡ Passion", "#ff8c00")}
 ${this.wrapWithColor(
@@ -708,8 +715,6 @@ ${this.wrapWithColor(
     aboutDiv.innerHTML = about;
     outputElement.appendChild(aboutDiv);
     this.scrollToBottom(outputElement.closest(".terminal-content"));
-  }
-
   // Helper method to wrap text with color
   wrapWithColor(text, color) {
     return `<span style="color: ${color}">${text}</span>`;
@@ -783,6 +788,29 @@ ${this.wrapWithColor(
 
   showExperience(outputElement = this.output) {
     const experience = `<span style="color: #ffff00; font-weight: bold;">💼 Academic & Project Experience</span>
+
+<span style="color: #00ffff;">STUDENT MANAGEMENT SYSTEM | MERN & Capacitor Developer</span>
+${this.wrapWithColor(
+  "Jan 2026 - Mar 2026 | Academic Project",
+  "#ffffff"
+)}
+• ${this.wrapWithColor("Cross-platform app", "#ffa07a")} - ${this.wrapWithColor(
+      "Developed a system using MERN and Capacitor.js for native Android.",
+      "#ffffff"
+    )}
+• ${this.wrapWithColor("Role-based portals", "#ffa07a")} - ${this.wrapWithColor(
+      "Created secure portals for Admins, Teachers, Students, and Parents.",
+      "#ffffff"
+    )}
+• ${this.wrapWithColor("Coordination features", "#ffa07a")} - ${this.wrapWithColor(
+      "Enabled attendance tracking, grades management, and event calendars.",
+      "#ffffff"
+    )}
+
+${this.wrapWithColor("Technologies used:", "#00ffff")} ${this.wrapWithColor(
+      "React, Node.js, Express, MongoDB, Capacitor.js, JavaScript, CSS",
+      "#87cefa"
+    )}
 
 <span style="color: #00ffff;">REQUEST HUB | Full-Stack Developer</span>
 ${this.wrapWithColor(
@@ -922,7 +950,9 @@ ${this.wrapWithColor("📊 Performance:", "#ff8c00")} ${this.wrapWithColor(
     const skills = `<span style="color: #ffff00; font-weight: bold;">🛠️ Skills & Technologies</span>
 
 ${this.wrapWithColor("Programming Languages:", "#00ffff")}
+• ${this.wrapWithColor("C", "#ffffff")}
 • ${this.wrapWithColor("Java", "#ffffff")}
+• ${this.wrapWithColor("Python", "#ffffff")}
 • ${this.wrapWithColor("JavaScript", "#ffffff")}
 
 ${this.wrapWithColor("Web Development & Frontend:", "#00ffff")}
@@ -932,16 +962,19 @@ ${this.wrapWithColor("Web Development & Frontend:", "#00ffff")}
 
 ${this.wrapWithColor("Backend & Databases:", "#00ffff")}
 • ${this.wrapWithColor("Node.js", "#ffffff")}
+• ${this.wrapWithColor("Express.js", "#ffffff")}
 • ${this.wrapWithColor("MongoDB", "#ffffff")}
+• ${this.wrapWithColor("MySQL", "#ffffff")}
 • ${this.wrapWithColor("DBMS (Database Management Systems)", "#ffffff")}
 
 ${this.wrapWithColor("Certifications:", "#00ffff")}
 • ${this.wrapWithColor("Oracle APEX", "#ffffff")}
-• ${this.wrapWithColor("Oracle SE17 Developer", "#ffffff")}
+• ${this.wrapWithColor("Java SE17 Developer", "#ffffff")}
 
 ${this.wrapWithColor("Soft Skills:", "#00ffff")}
 • ${this.wrapWithColor("Communication Skills", "#ffffff")}
-• ${this.wrapWithColor("Teamwork & Collaboration", "#ffffff")}`;
+• ${this.wrapWithColor("Teamwork & Collaboration", "#ffffff")}
+• ${this.wrapWithColor("Creative Thinking", "#ffffff")}`;
 
     const skillsDiv = document.createElement("div");
     skillsDiv.innerHTML = skills;
@@ -1004,6 +1037,18 @@ ${this.wrapWithColor("╰──────────────────�
     this.scrollToBottom(outputElement.closest(".terminal-content"));
   }
 
+  showPapers(outputElement = this.output) {
+    const papers = `<span style="color: #ff8c00; font-weight: bold;">📝 Papers Presented</span>
+
+• ${this.wrapWithColor("Mechanotron-2024", "#ffa07a")} @ Coimbatore Institute of Technology
+• ${this.wrapWithColor("Mequest-2024", "#ffa07a")} @ Ramakrishna Engineering College`;
+
+    const papersDiv = document.createElement("div");
+    papersDiv.innerHTML = papers;
+    outputElement.appendChild(papersDiv);
+    this.scrollToBottom(outputElement.closest(".terminal-content"));
+  }
+
   closeSplit(terminalContent) {
     const container = terminalContent.parentElement;
     const input = terminalContent.querySelector("input");
@@ -1040,6 +1085,14 @@ ${this.wrapWithColor("╰──────────────────�
   loadProjects() {
     this.projects = [
       {
+        title: "Student Management System",
+        description: "Cross-platform system developed using MERN stack and Capacitor.js for native Android. Features secure portals for Admins, Teachers, Students, and Parents to manage attendance, grades, and events.",
+        image: "image/social-cover.png",
+        technologies: ["React", "Node.js", "Express", "MongoDB", "Capacitor.js"],
+        demo: "https://github.com/Ruchitha7529/student-management-system",
+        repo: "https://github.com/Ruchitha7529/student-management-system",
+      },
+      {
         title: "Request Hub",
         description: "A premium web application for streamlining internal organizational requests and approvals with real-time Socket.io notifications and n8n workflow automations.",
         image: "image/social-cover.png",
@@ -1069,7 +1122,9 @@ ${this.wrapWithColor("╰──────────────────�
   loadSkills() {
     this.skills = {
       programming: {
+        C: 75,
         Java: 80,
+        Python: 70,
         JavaScript: 85,
         HTML: 90,
         CSS: 85,
@@ -1077,14 +1132,17 @@ ${this.wrapWithColor("╰──────────────────�
       web_dev: {
         React: 85,
         "Node.js": 75,
+        "Express.js": 75,
       },
       databases: {
         MongoDB: 80,
+        MySQL: 75,
         DBMS: 85,
       },
       soft_skills: {
         "Communication": 90,
         "Teamwork": 95,
+        "Creative Thinking": 85,
       }
     };
   }
@@ -1095,10 +1153,11 @@ ${this.wrapWithColor("╰──────────────────�
         type: "directory",
         contents: {
           "about.txt": { type: "file", content: "B.Tech IT student at Kongu Engineering College. Enthusiastic student ready to tackle challenges with dedication." },
-          "skills.md": { type: "file", content: "# Tech Skills\n\n* Java, JavaScript\n* HTML, CSS, React\n* Node.js\n* MongoDB, DBMS\n* Oracle APEX\n* Oracle SE17 Developer" },
+          "skills.md": { type: "file", content: "# Tech Skills\n\n* C, Java, Python, JavaScript\n* HTML, CSS, React\n* Node.js, Express.js\n* MongoDB, MySQL, DBMS\n* Oracle APEX\n* Java SE17 Developer" },
           projects: {
             type: "directory",
             contents: {
+              "student_management_system.md": { type: "file", content: "Student Management System. Cross-platform application using MERN and Capacitor.js." },
               "nivaran.md": { type: "file", content: "Nivaran - Drug Addiction Recovery Platform. Stage-based recovery assistance." },
               "recipe_sharing.md": { type: "file", content: "Recipe Sharing Community Application built with MERN stack." },
               "request_hub.md": { type: "file", content: "Request Hub - Streamlined request & approval workflow platform." },

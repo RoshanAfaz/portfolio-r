@@ -3069,7 +3069,7 @@ body[data-theme="dark"] .footer-social-compact a:hover {
 
 .education-languages-grid {
   display: grid;
-  grid-template-columns: 1.2fr 1fr;
+  grid-template-columns: 1.2fr 1fr 1fr;
   gap: 2rem;
   align-items: stretch;
 }
@@ -3464,7 +3464,7 @@ body[data-theme="dark"] .language-item:hover {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 2.5rem;
-  max-width: 750px;
+  max-width: 1000px;
   margin: 0 auto;
 }
 
