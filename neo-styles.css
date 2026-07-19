@@ -3427,10 +3427,11 @@ body[data-theme="dark"] .language-item:hover {
 }
 
 .creator-name {
-  font-size: 2.5rem;
+  font-size: clamp(1.4rem, 2vw, 2rem);
   font-weight: 700;
   color: var(--text);
   letter-spacing: -1px;
+  line-height: 1.2;
 }
 
 .creator-tagline {
@@ -3479,7 +3480,9 @@ body[data-theme="dark"] .language-item:hover {
 .creator-item .creator-project {
   width: 100%;
   justify-content: center;
-  height: 100px;
+  min-height: 100px;
+  height: auto;
+  padding: 1rem;
 }
 
 .creator-item .creator-tagline {
